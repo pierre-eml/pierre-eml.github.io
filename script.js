@@ -2,13 +2,8 @@
    Pierre Emmel — Portfolio
    ============================================================ */
 
-/* ---- Editable: roles cycled by the typing effect ---- */
-const ROLES = [
-  "Robotics Enthusiast",
-  "Software Developer",
-  "Problem Solver",
-  "Lifelong Learner",
-];
+/* ---- Roles cycled by the typing effect (edit them in content.js) ---- */
+const ROLES = SITE.roles;
 
 /* ---- Typing effect settings (milliseconds) ---- */
 const TYPING_SPEED = 90;   // speed while typing a role
@@ -115,20 +110,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    { threshold: 0.15 }
+    // Not a percentage: a very tall section would never reach it and stay invisible
+    { rootMargin: "0px 0px -15% 0px" }
   );
 
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
   /* ============ Staggered pop-in for skill chips ============ */
-  const skillsList = document.getElementById("skills-list");
-  const chips = skillsList ? Array.from(skillsList.querySelectorAll(".skill-chip")) : [];
-
   const chipsObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          chips.forEach((chip, i) => {
+          entry.target.querySelectorAll(".skill-chip").forEach((chip, i) => {
             chip.style.transitionDelay = `${i * 70}ms`;
             chip.classList.add("pop-in");
           });
@@ -139,9 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { threshold: 0.3 }
   );
 
-  if (skillsList) {
-    chipsObserver.observe(skillsList);
-  }
+  document.querySelectorAll(".skills-list").forEach((list) => chipsObserver.observe(list));
 
   /* ============ Back to top button ============ */
   const backToTop = document.getElementById("back-to-top");
