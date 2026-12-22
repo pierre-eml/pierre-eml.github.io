@@ -1,0 +1,13 @@
+{
+  "name": "pierre-eml.github.io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node src/build/dev.js",
+    "build": "node src/build/cli.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}

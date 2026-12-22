@@ -1,6 +1,12 @@
 /* ============================================================
    SITE CONTENT — this is the file to edit.
 
+   Images and other files go in static/ and are referenced from there:
+   static/images/me.jpg is written "images/me.jpg".
+
+   Mistakes (unknown option, missing file, duplicate id...) stop the
+   build with a message, so a broken page is never published.
+
    Each entry in `sections` becomes a section of the page, in order.
    The menu is built automatically from the same list.
 
@@ -12,24 +18,46 @@
      subtitle  short line under the heading (optional)
      hidden    true = keep it here but do not show it
 
-   Block types (defined in blocks.js):
-     projects  items: [{ title, description, tags, image, code, demo }]
+   Block types (defined in src/templates/blocks/):
+     projects  items: [{ title, description, tags, image, imageAlt, code, demo }]
      text      paragraphs: ["..."], image, imageAlt
      chips     items: ["..."]
      timeline  items: [{ date, title, place, description }]
      links     items: [{ label, url, icon, primary }]
 
+   imageAlt describes the image for Google and screen readers; without
+   it, the title is used.
+
    Optional fields left out or empty ("") are simply not displayed.
    ============================================================ */
 
-const SITE = {
-  /* Roles cycled by the typing effect at the top of the page */
-  roles: [
-    "Robotics Enthusiast",
-    "Software Developer",
-    "Problem Solver",
-    "Lifelong Learner",
-  ],
+export default {
+  /* Search results and link previews */
+  meta: {
+    url: "https://pierre-eml.github.io/",
+    title: "Pierre Emmel — Software Developer & Robotics Enthusiast",
+    description: "Portfolio of Pierre Emmel, software developer and robotics enthusiast working with Python, C++ and ROS. Discover my projects, skills and how to get in touch.",
+    author: "Pierre Emmel",
+    image: "images/og-image.png", // 1200 x 630 pixels
+    imageAlt: "Pierre Emmel — Software Developer and Robotics Enthusiast",
+  },
+
+  /* Top of the page */
+  hero: {
+    greeting: "Hello, I'm",
+    name: "Pierre Emmel",
+    rolePrefix: "I'm a",
+    roles: ["Robotics Enthusiast", "Software Developer", "Problem Solver", "Lifelong Learner"],
+    tagline: "I build things, break things, and learn from both.",
+    buttons: [
+      { label: "View my projects", url: "#projects", primary: true },
+      { label: "Get in touch", url: "#contact" },
+    ],
+  },
+
+  /* Old addresses to forward, if a page is ever renamed or removed:
+     { from: "old-page.html", to: "/#projects" } */
+  redirects: [],
 
   sections: [
     {
