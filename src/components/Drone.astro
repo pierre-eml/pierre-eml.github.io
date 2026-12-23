@@ -1,0 +1,22 @@
+---
+// The shapes of the drone. Their movement is in src/scripts/drone.js
+const corners = [[-44, -34], [44, -34], [-44, 34], [44, 34]];
+const line = { stroke: 'var(--color-text)', 'stroke-linecap': 'round' };
+---
+<svg class="flight" aria-hidden="true">
+  <path class="track" fill="none" stroke="var(--color-text-secondary)" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round" />
+  <path class="trail" fill="none" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round" />
+  <g class="drone">
+    <path class="legs" fill="none" {...line} stroke-width="3.5" />
+    {corners.map(([x, y]) => <line class="arm" data-x={x} data-y={y} {...line} stroke-width="6" />)}
+    <rect class="body" fill="var(--color-accent)" />
+    <rect class="top" rx="5" fill="var(--color-bg)" />
+    <circle class="lens" r="8" fill="var(--color-text)" />
+    <circle class="lens" r="4.5" fill="var(--color-bg)" />
+    {corners.map(([x, y]) => (
+      <ellipse class="disc" data-x={x} data-y={y} fill="var(--color-text)" opacity="0.2" />
+      <line class="blade" data-x={x} data-y={y} {...line} stroke-width="3.5" />
+      <circle class="hub" data-x={x} data-y={y} r="4" fill="var(--color-accent)" />
+    ))}
+  </g>
+</svg>

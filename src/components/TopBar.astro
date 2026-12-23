@@ -1,0 +1,17 @@
+---
+import { site, work, building, about, contact } from '../content.js';
+import { to } from '../link.js';
+const home = to();
+---
+<header class="bar">
+  <div>
+    <a class="fade" href={home}>{site.name}</a>
+    <nav class="fade" aria-label="Main">
+      <a class="wide" href={`${home}#work`} data-section="work">{work.title}</a>
+      <a class="wide" href={`${home}#building`} data-section="building">{building.title}</a>
+      <a class={site.cv ? 'wide' : ''} href={`${home}#about`} data-section="about">{about.title}</a>
+      {site.cv && <a href={to(site.cv)}>CV</a>}
+      <a class="primary" href={`${home}#contact`}>{contact.button}</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,15 @@
+---
+// Shows a video, a photo (made lighter automatically) or an empty frame
+import { Picture } from 'astro:assets';
+import { to } from '../link.js';
+const { image, video, description = '', empty = 'Large photo or video', sizes = '(max-width: 759px) 90vw, 640px' } = Astro.props;
+const photos = import.meta.glob('../images/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG}');
+const load = image && photos[`../images/${image}`];
+if (image && !load) throw new Error(`Photo "${image}" was not found in src/images/. Check the name in src/content.js.`);
+const photo = load && (await load()).default;
+---
+<div class="frame">
+  {video ? <video data-src={to(`videos/${video}`)} muted loop playsinline preload="none" aria-label={description}></video>
+    : photo ? <Picture src={photo} alt={description} formats={['avif', 'webp']} widths={[480, 800, 1280, 1600].filter((w) => w <= photo.width).concat(photo.width < 480 ? [photo.width] : [])} sizes={sizes} />
+    : <span>{empty}</span>}
+</div>

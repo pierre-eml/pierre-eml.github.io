@@ -1,0 +1,94 @@
+---
+import Page from '../layouts/Page.astro';
+import TopBar from '../components/TopBar.astro';
+import Drone from '../components/Drone.astro';
+import Media from '../components/Media.astro';
+import { site, opening, work, building, about, contact } from '../content.js';
+import { to, isReady } from '../link.js';
+// Experiments are shown two by two
+const pairs = building.experiments.flatMap((_, i, all) => (i % 2 ? [] : [all.slice(i, i + 2)]));
+---
+<Page>
+  <div class="home">
+    <Drone />
+    <TopBar />
+    <main class="content">
+      <section class="opening">
+        <div class="opening-text">
+          <p class="name">{site.name}</p>
+          <h1>{opening.titleLines.map((line) => <span>{line} </span>)}</h1>
+          <p class="typed"><span data-sentences={JSON.stringify(opening.sentences)}>{opening.sentences[0]}</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="soft">{opening.text}</p>
+        </div>
+        <a class="discover" href="#work">
+          {opening.button}
+          <svg aria-hidden="true" width="34" height="36" viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3V31M4 19L17 32L30 19" /></svg>
+        </a>
+        <div class="way" data-in=""></div>
+      </section>
+
+      <div id="work" class="left section-title">
+        <div class="big"><h2>{work.title}</h2><p class="soft">{work.text}</p></div>
+        <div class="way" data-in="work"></div>
+      </div>
+      {work.projects.map((p, i) => (
+        <article class={i % 2 ? 'right' : 'left'}>
+          <div class="big"><Media image={p.image} video={p.video} description={p.imageDescription} /></div>
+          <div class="way" data-in="work"></div>
+          <div class="small project-text">
+            <h3>{p.name}</h3>
+            <p class="soft">{p.result}</p>
+            <p class="soft">My part: {p.myPart}</p>
+            <a class="link" href={to(`projects/${p.address}/`)} aria-label={`Read the full story of ${p.name}`}>
+              Read the full story
+              <svg aria-hidden="true" width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7H18M12 1L18 7L12 13" /></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+
+      <div id="building" class="left section-title">
+        <div class="big"><h2>{building.title}</h2><p class="soft">{building.text}</p></div>
+        <div class="way" data-in="building"></div>
+      </div>
+      {pairs.map((pair) => (
+        <div class="right experiments">
+          {pair.map((e, i) => (
+            <div class={`card ${i ? 'big' : 'small'}`}>
+              <h3>{e.name}</h3>
+              <p class="soft">Trying to: {e.goal}</p>
+              <p class="soft">Stuck on: {e.problem}</p>
+            </div>
+          ))}
+          <div class="way" data-in="building"></div>
+        </div>
+      ))}
+
+      <section id="about" class="right about">
+        <div class="small"><Media image={site.portrait} description={`Portrait of ${site.name}`} empty="Your portrait" sizes="(max-width: 759px) 90vw, 430px" /></div>
+        <div class="way" data-in="about"></div>
+        <div class="big">
+          <h2>{about.title}</h2>
+          {about.lines.map((l) => <p><b>{l.label}:</b> {l.text}</p>)}
+          {site.cv && <a class="secondary" href={to(site.cv)}>{about.cvButton}</a>}
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="way" data-in="contact" data-dock></div>
+        <div class="pad"></div>
+        <h2>{contact.titleLines.map((line) => <span>{line} </span>)}</h2>
+        <div class="contact-links">
+          {isReady(site.email) ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>{site.email}</span>}
+          <a href={site.linkedin}>LinkedIn</a>
+          <a href={site.github}>GitHub</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Page>
+<script>
+  import '../scripts/drone.js';
+  import '../scripts/typing.js';
+  import '../scripts/videos.js';
+</script>

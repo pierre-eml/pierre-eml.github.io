@@ -1,0 +1,26 @@
+/* ALL THE COLOURS OF THE WEBSITE. Change them here only.
+
+   Rules of the palette (Midnight + Signal Yellow):
+   - Yellow only for main buttons, active links, status and small details.
+   - Green only for success or active systems. Red only for errors.
+   - No pure white, pure black, gradients or neon. One accent at a time. */
+:root {
+  --color-bg: #0D1330;             /* page background */
+  --color-surface: #191F3D;        /* cards and secondary sections */
+  --color-border: #2A3352;         /* borders and separators */
+
+  --color-accent: #F6C945;         /* signal yellow */
+  --color-accent-hover: #FFD65A;
+  --color-on-accent: #0D1330;      /* text on yellow buttons */
+
+  --color-text: #F7F5EE;
+  --color-text-secondary: #A7ADC2;
+
+  --color-success: #72DFB0;
+  --color-error: #F87171;
+}
+
+/* Other accents you allowed. To use one, copy its value into --color-accent
+   and choose a slightly lighter --color-accent-hover:
+   steel blue #8EA9C1, system green #72DFB0, signal orange #F4A261,
+   technical cyan #67E8F9, lavender #B9A7FF */

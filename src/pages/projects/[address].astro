@@ -1,0 +1,26 @@
+---
+import Page from '../../layouts/Page.astro';
+import TopBar from '../../components/TopBar.astro';
+import Media from '../../components/Media.astro';
+import { site, work, contact } from '../../content.js';
+import { to, isReady } from '../../link.js';
+export const getStaticPaths = () => work.projects.map((p) => ({ params: { address: p.address }, props: { p } }));
+const { p } = Astro.props;
+---
+<Page title={`${p.name} | ${site.name}`} description={p.result} hidden={!isReady(p.name)}>
+  <TopBar />
+  <main class="story">
+    <h1>{p.name}</h1>
+    <p class="result soft">{p.result}</p>
+    <Media image={p.image} video={p.video} description={p.imageDescription} sizes="(max-width: 960px) 92vw, 850px" />
+    <section><h2>My part</h2><p>{p.myPart}</p></section>
+    {p.story.map((s) => <section><h2>{s.title}</h2><p>{s.text}</p></section>)}
+    {p.tools.length > 0 && <section><h2>Tools</h2><p>{p.tools.join(', ')}</p></section>}
+    <footer>
+      {p.link && <a class="secondary" href={p.link}>{p.linkText}</a>}
+      <a class="primary" href={`${to()}#contact`}>{contact.button}</a>
+      <a class="link" href={`${to()}#work`}>Back to all projects</a>
+    </footer>
+  </main>
+</Page>
+<script>import '../../scripts/videos.js';</script>
