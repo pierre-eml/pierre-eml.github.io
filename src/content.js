@@ -18,7 +18,7 @@ export const site = {
   title: 'Pierre Emmel, robotics engineer',
   description: 'Robotics master’s student at EPFL. I build robots, break them and fix them. See my projects and what I am building now.',
 
-  email: '[YOUR EMAIL]',
+  email: 'pierre.emmel@epfl.ch',
   linkedin: 'https://www.linkedin.com/in/pierre-emmel/',
   github: 'https://github.com/pierre-eml',
 
@@ -37,6 +37,12 @@ export const opening = {
     'I’m a robotics student at EPFL.',
     'I’m a builder.',
     'I love making robots move.',
+    'I love 3D printing.',
+    'I love electronics.',
+    'I love programming in C.',
+    'I love learning new things.',
+    'I love making things fly and don\'t crash :).',
+    'I love being crazy',
   ],
 
   text: 'Follow the drone to see what I made, what I’m building and who I am.',
@@ -50,18 +56,16 @@ export const work = {
   // Copy a whole { ... }, block to add a project. Delete one to remove it.
   projects: [
     {
-      address: 'project-1', // the end of the page link: small letters, no spaces
-      name: '[PROJECT 1]',
-      result: '[RESULT, WITH A NUMBER]',
-      myPart: '[WHAT YOU DID]',
+      address: 'quagga-boat', // the end of the page link: small letters, no spaces
+      name: 'QUAGGA BO(A)T',
+      result: 'Drone deployed USV for quagga mussel monitoring',
       image: '',
       imageDescription: '[WHAT THE PHOTO SHOWS]',
       video: '',
       // The full story, on the project's own page
       story: [
-        { title: 'Goal', text: '[WHAT IT HAD TO DO]' },
-        { title: 'What broke', text: '[WHAT FAILED]' },
-        { title: 'How I fixed it', text: '[WHAT YOU CHANGED]' },
+        { title: 'Description', text: '[WHAT IT IS AND WHAT IT DOES]' },
+        { title: 'Results', text: '[WHAT IT ACHIEVED]' },
       ],
       tools: ['[TOOL]', '[TOOL]'],
       link: '', // optional: GitHub, YouTube or report
@@ -71,14 +75,12 @@ export const work = {
       address: 'project-2',
       name: '[PROJECT 2]',
       result: '[RESULT, WITH A NUMBER]',
-      myPart: '[WHAT YOU DID]',
       image: '',
       imageDescription: '[WHAT THE PHOTO SHOWS]',
       video: '',
       story: [
-        { title: 'Goal', text: '[WHAT IT HAD TO DO]' },
-        { title: 'What broke', text: '[WHAT FAILED]' },
-        { title: 'How I fixed it', text: '[WHAT YOU CHANGED]' },
+        { title: 'Description', text: '[WHAT IT IS AND WHAT IT DOES]' },
+        { title: 'Results', text: '[WHAT IT ACHIEVED]' },
       ],
       tools: ['[TOOL]', '[TOOL]'],
       link: '',
@@ -88,14 +90,12 @@ export const work = {
       address: 'project-3',
       name: '[PROJECT 3]',
       result: '[RESULT, WITH A NUMBER]',
-      myPart: '[WHAT YOU DID]',
       image: '',
       imageDescription: '[WHAT THE PHOTO SHOWS]',
       video: '',
       story: [
-        { title: 'Goal', text: '[WHAT IT HAD TO DO]' },
-        { title: 'What broke', text: '[WHAT FAILED]' },
-        { title: 'How I fixed it', text: '[WHAT YOU CHANGED]' },
+        { title: 'Description', text: '[WHAT IT IS AND WHAT IT DOES]' },
+        { title: 'Results', text: '[WHAT IT ACHIEVED]' },
       ],
       tools: ['[TOOL]', '[TOOL]'],
       link: '',

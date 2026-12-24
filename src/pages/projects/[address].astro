@@ -13,7 +13,6 @@ const { p } = Astro.props;
     <h1>{p.name}</h1>
     <p class="result soft">{p.result}</p>
     <Media image={p.image} video={p.video} description={p.imageDescription} sizes="(max-width: 960px) 92vw, 850px" />
-    <section><h2>My part</h2><p>{p.myPart}</p></section>
     {p.story.map((s) => <section><h2>{s.title}</h2><p>{s.text}</p></section>)}
     {p.tools.length > 0 && <section><h2>Tools</h2><p>{p.tools.join(', ')}</p></section>}
     <footer>

@@ -60,8 +60,8 @@ img, video { display: block; max-width: 100%; }
 
 /* Each block has a free lane (.way) where the drone flies */
 .left, .right { display: grid; align-items: center; row-gap: 20px; }
-.left { grid-template: 'big way small' / minmax(0, 3fr) 120px minmax(0, 2fr); }
-.right { grid-template: 'small way big' / minmax(0, 2fr) 120px minmax(0, 3fr); }
+.left { grid-template: 'big way small' / minmax(0, 3fr) clamp(140px, 15vw, 190px) minmax(0, 2fr); }
+.right { grid-template: 'small way big' / minmax(0, 2fr) clamp(140px, 15vw, 190px) minmax(0, 3fr); }
 .big { grid-area: big; }
 .small { grid-area: small; }
 .left > .way, .right > .way { grid-area: way; align-self: stretch; }

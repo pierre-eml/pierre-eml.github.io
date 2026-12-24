@@ -21,7 +21,7 @@ Static Astro site, no framework, published on GitHub Pages.
 ## Rules
 Content
 - Never invent projects, results, numbers, employers or dates. Ask Pierre, or keep the [BRACKETS].
-- Short, plain sentences in the first person. Result first, then Pierre's own part.
+- Short, plain sentences in the first person. Result or short description first, no "My part" section.
 - Every photo needs a real `imageDescription`.
 
 Design (chosen by Pierre)
